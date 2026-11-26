@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#142a28">
+  <meta name="description" content="在雾林里提灯前行。角色移动、道具组合、光路、钟阵与潮汐机关组成的原创哲学冒险。">
+  <title>万物未署名 · 雾林来信</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="story.js" defer></script>
+  <script src="world.js" defer></script>
+  <script src="scenes.js" defer></script>
+  <script src="audio.js" defer></script>
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <main class="game-shell title-mode" id="game-shell">
+    <canvas id="world" aria-label="雾林冒险地图。使用方向键或 WASD 移动，E 交互，F 提灯，空格冲刺。" tabindex="0"></canvas>
+    <div id="world-targets" aria-label="可交互场景物件"></div>
+    <div class="vignette" aria-hidden="true"></div>
+    <header class="hud">
+      <button id="map" class="chapter-badge" aria-label="打开旅程地图"><span class="badge-rune">✧</span><span><small id="region">CHAPTER I · THE LETTER</small><strong id="chapter-name">雾林来信</strong></span><span class="down">⌄</span></button>
+      <div class="hud-actions">
+        <button id="journal" class="hud-button" aria-label="调查手记"><span>▤</span><small>手记</small></button>
+        <button id="sound" class="hud-button" aria-label="开启声音" aria-pressed="false"><span>♪</span><small>声音</small></button>
+        <button id="fullscreen" class="hud-button" aria-label="全屏"><span>⛶</span><small>全屏</small></button>
+        <button id="pause" class="hud-button" aria-label="暂停游戏"><span>Ⅱ</span><small>暂停</small></button>
+      </div>
+    </header>
+    <section class="quest" aria-label="当前任务"><div class="quest-top"><span class="quest-diamond">◆</span><small>当前目标</small><span id="chapter-progress">01 / 06</span></div><h2 id="quest-title">拆开林间信箱里的信</h2><p id="quest-detail">靠近物件按 E，或点它自动走近</p><div class="quest-track" id="quest-track"></div></section>
+    <aside class="minimap-panel" aria-label="小地图"><canvas id="minimap" width="186" height="116"></canvas><div><span id="place">雾杉镇 · 南林</span><b id="memory-count">✧ 0 / 3</b></div></aside>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <div class="chapter-reveal" id="chapter-reveal" aria-hidden="true"><small id="reveal-theme"></small><span id="reveal-title"></span></div>
+    <div class="world-caption" id="world-caption" aria-live="polite"></div>
+    <section class="bottom-hud">
+      <div class="player-badge"><div class="avatar">✦</div><div><b>林恩</b><span>提灯的旅人</span><div class="stamina" aria-label="冲刺能量"><i id="stamina"></i></div></div></div>
+      <div class="inventory" id="inventory" role="group" aria-label="背包"></div>
+      <div class="action-cluster"><button id="focus" class="round-action" aria-label="提灯洞察"><span>✧</span><small>洞察 <kbd>F</kbd></small></button><button id="interact" class="interact-action"><span>探索</span><kbd>E</kbd></button><button id="dash" class="round-action" aria-label="向前冲刺"><span>»</span><small>冲刺 <kbd>空格</kbd></small></button></div>
+    </section>
+    <div class="desktop-tip"><span><kbd>W A S D</kbd> 移动</span><span>点击地面寻路</span><button id="hint">需要一点提示 <kbd>H</kbd></button><span id="save-state">● 自动存档</span></div>
+    <div class="joystick" id="joystick" aria-label="拖动虚拟摇杆移动角色"><div id="joystick-knob"></div><span>移动</span></div>
+    <section class="title-screen" id="title-screen" aria-labelledby="title">
+      <div class="title-content"><div class="title-overline"><span></span> A PHILOSOPHICAL ADVENTURE <span></span></div><p class="title-subtitle">雾林来信 · 一场关于真实的冒险</p><h1 id="title">万物<br><span>未署名</span><i>✦</i></h1><p class="title-description">名字从门牌上消失的那个夜晚，<br>你收到一封来自世界之外的信。</p><button id="start" class="start-button"><span id="start-label">提灯，走进雾林</span><b>→</b></button><p class="title-controls">自由探索 · 环境解谜 · 三重结局</p></div>
+      <div class="title-footer"><span>受《苏菲的世界》启发的原创冒险</span><span>键鼠 / 触控 · 本地存档</span></div>
+    </section>
+    <dialog id="dialog" aria-labelledby="dialog-title">
+      <header><span id="dialog-kicker"></span><button id="dialog-close" class="dialog-close" aria-label="关闭">×</button></header>
+      <h2 id="dialog-title"></h2><div id="dialog-body"></div>
+    </dialog>
+    <noscript>请启用 JavaScript 开始冒险。</noscript>
+  </main>
+</body>
+</html>

@@ -1,0 +1,8 @@
+.DS_Store
+.screenshots/
+.trae/
+.trae-html-share-packages/
+部署授权二维码.png
+node_modules/
+*.log
+__pycache__/
